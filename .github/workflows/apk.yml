@@ -18,15 +18,12 @@ jobs:
           F=$(find . -name MainActivity.kt | head -n 1)
           echo "F=$F"
           test -n "$F"
-          grep -n "^import" "$F" || true
-          sed -i 's/MediaMetadata\.Builder/MediaMetadataCompat.Builder/g' "$F"
-          grep -q "import android.support.v4.media.MediaMetadataCompat" "$F" || sed -i '/^package /a import android.support.v4.media.MediaMetadataCompat' "$F"
+          sed -i 's/MediaMetadataCompat\.Builder/androidx.media3.common.MediaMetadata.Builder/g; s/\bMediaMetadata\.Builder/androidx.media3.common.MediaMetadata.Builder/g' "$F"
           grep -n "MediaMetadata" "$F" || true
           S=$(find . -name settings.gradle -o -name settings.gradle.kts | head -n 1)
           echo "S=$S"
           test -n "$S"
           cd "$(dirname "$S")"
-          cat app/build.gradle* || true
           gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
