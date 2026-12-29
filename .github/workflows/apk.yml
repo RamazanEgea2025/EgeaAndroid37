@@ -24,8 +24,8 @@ jobs:
               s=s.replace('</application>', a+'</application>')
           p.write_text(s)
           print(s)
-          PY         
-           cat EgeaAndroid/app/build.gradle*
+          PY    
+          cat EgeaAndroid/app/build.gradle*
           grep '^import' $F
       - run: gradle -p EgeaAndroid assembleDebug
       - uses: actions/upload-artifact@v6
