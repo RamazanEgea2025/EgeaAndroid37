@@ -1,34 +1,35 @@
-name: APK
-on: [push, workflow_dispatch]
+name: Android APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 17 }
-      - uses: gradle/actions/setup-gradle@v5
-        with: { gradle-version: '8.9' }
-      - run: unzip EgeaAndroid.zip
-      - run: |
-          F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
-          sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
-          sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
-          sed -i 's/com.egea.android"/com.egea.android2"/' EgeaAndroid/app/build.gradle*
-          python3 - << 'PY'
-          import pathlib
-          p=pathlib.Path('EgeaAndroid/app/src/main/AndroidManifest.xml')
-          s=p.read_text()
-          a='<activity-alias android:name=".Baslat" android:exported="true" android:targetActivity=".MainActivity"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>'
-          if '.Baslat' not in s:
-              s=s.replace('</application>', a+'</application>')
-          p.write_text(s)
-          print(s)
-          PY    
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Duzelt ve goster
+        run: |
+          F=EgeaAndroid/app/src/main/java/com/example/hatirlaticim/MainActivity.kt
           cat EgeaAndroid/app/build.gradle*
           grep '^import' $F
-      - run: gradle -p EgeaAndroid assembleDebug
-      - uses: actions/upload-artifact@v6
+          export F
+          python3 - << 'PY'
+          import pathlib, os
+          p = pathlib.Path(os.environ['F'])
+          s = p.read_text()
+          s = s.replace('){', ') {')
+          s = s.replace('}else', '} else')
+          s = s.replace('}catch', '} catch')
+          p.write_text(s)
+          print('ok')
+          PY
+      - run: cd EgeaAndroid && gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
-          name: EgeaAPK
+          name: app-debug
           path: EgeaAndroid/app/build/outputs/apk/debug/app-debug.apk
