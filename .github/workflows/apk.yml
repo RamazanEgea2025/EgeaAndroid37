@@ -10,6 +10,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.9' }
       - run: unzip EgeaAndroid.zip
+      - run: |
+          F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
+          sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
+          sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
       - run: gradle -p EgeaAndroid assembleDebug
       - uses: actions/upload-artifact@v6
         with:
