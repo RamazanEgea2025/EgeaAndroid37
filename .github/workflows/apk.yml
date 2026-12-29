@@ -12,10 +12,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Duzelt ve goster
+      - name: Duzelt goster derle
         run: |
-          F=EgeaAndroid/app/src/main/java/com/example/hatirlaticim/MainActivity.kt
-          cat EgeaAndroid/app/build.gradle*
+          F=$(find . -name MainActivity.kt | head -1)
+          echo "F=$F"
+          find . -name 'build.gradle*' -exec echo "=== {}" \; -exec cat {} \;
           grep '^import' $F
           export F
           python3 - << 'PY'
@@ -28,8 +29,11 @@ jobs:
           p.write_text(s)
           print('ok')
           PY
-      - run: cd EgeaAndroid && gradle assembleDebug --stacktrace
+          D=$(dirname $(find . -name 'settings.gradle*' | head -1))
+          echo "D=$D"
+          cd $D
+          gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: EgeaAndroid/app/build/outputs/apk/debug/app-debug.apk
+          path: '**/app-debug.apk'
