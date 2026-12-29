@@ -16,17 +16,12 @@ jobs:
           sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
           sed -i 's/com.egea.android"/com.egea.android2"/' EgeaAndroid/app/build.gradle*
           python3 - << 'PY'
-          import pathlib, re
+          import pathlib
           p=pathlib.Path('EgeaAndroid/app/src/main/AndroidManifest.xml')
           s=p.read_text()
-          s=re.sub(r'(<activity[^>]*MainActivity[^>]*?)android:exported="false"', r'\1android:exported="true"', s, flags=re.S)
-          if 'MainActivity' in s and 'android:exported' not in s.split('MainActivity')[1].split('>')[0]:
-              s=s.replace('MainActivity"', 'MainActivity" android:exported="true"', 1)
-          if 'category.LAUNCHER' not in s:
-              f='<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>'
-              i=s.find('MainActivity')
-              j=s.find('</activity>', i)
-              s=s[:j]+f+s[j:]
+          a='<activity-alias android:name=".Baslat" android:exported="true" android:targetActivity=".MainActivity"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>'
+          if '.Baslat' not in s:
+              s=s.replace('</application>', a+'</application>')
           p.write_text(s)
           print(s)
           PY
