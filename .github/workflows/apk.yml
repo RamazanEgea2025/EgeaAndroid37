@@ -29,6 +29,7 @@ jobs:
           p.write_text(s)
           print('ok')
           PY
+                    cat EgeaAndroid/app/build.gradle* || true
           D=$(dirname $(find . -name 'settings.gradle*' | head -1))
           echo "D=$D"
           cd $D
