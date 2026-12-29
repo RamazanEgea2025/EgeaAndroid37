@@ -14,6 +14,7 @@ jobs:
           F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
           sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
           sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
+          sed -i 's/com.egea.android"/com.egea.android2"/' EgeaAndroid/app/build.gradle*
           python3 - << 'PY'
           import pathlib
           p=pathlib.Path('EgeaAndroid/app/src/main/AndroidManifest.xml')
@@ -22,7 +23,6 @@ jobs:
               f='<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>'
               s=s.replace('</activity>',f+'</activity>',1)
               p.write_text(s)
-          print(p.read_text())
           PY
       - run: gradle -p EgeaAndroid assembleDebug
       - uses: actions/upload-artifact@v6
