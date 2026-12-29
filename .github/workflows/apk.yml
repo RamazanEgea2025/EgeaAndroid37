@@ -16,13 +16,19 @@ jobs:
           sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
           sed -i 's/com.egea.android"/com.egea.android2"/' EgeaAndroid/app/build.gradle*
           python3 - << 'PY'
-          import pathlib
+          import pathlib, re
           p=pathlib.Path('EgeaAndroid/app/src/main/AndroidManifest.xml')
           s=p.read_text()
-          if 'category.LAUNCHER"' not in s:
+          s=re.sub(r'(<activity[^>]*MainActivity[^>]*?)android:exported="false"', r'\1android:exported="true"', s, flags=re.S)
+          if 'MainActivity' in s and 'android:exported' not in s.split('MainActivity')[1].split('>')[0]:
+              s=s.replace('MainActivity"', 'MainActivity" android:exported="true"', 1)
+          if 'category.LAUNCHER' not in s:
               f='<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>'
-              s=s.replace('</activity>',f+'</activity>',1)
-              p.write_text(s)
+              i=s.find('MainActivity')
+              j=s.find('</activity>', i)
+              s=s[:j]+f+s[j:]
+          p.write_text(s)
+          print(s)
           PY
       - run: gradle -p EgeaAndroid assembleDebug
       - uses: actions/upload-artifact@v6
