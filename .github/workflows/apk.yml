@@ -9,13 +9,45 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.9' }
-      - run: unzip EgeaAndroid.zip
+      - run: unzip -o EgeaAndroid.zip
       - run: |
           F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
           sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
           sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
-      - run: gradle -p EgeaAndroid assembleDebug
-      - uses: actions/upload-artifact@v6
-        with:
-          name: EgeaAPK
-          path: EgeaAndroid/app/build/outputs/apk/debug/app-debug.apk
+      - name: Tema ve ozellikler
+        run: |
+          cat > patch.py <<'PY'
+          import pathlib
+          htmls = list(pathlib.Path('EgeaAndroid').rglob('*.html'))
+          print('HTML:', htmls)
+          js = r'''
+          <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+          <style>
+          #egeaBar{position:fixed;top:8px;right:8px;z-index:99999;display:flex;gap:6px}
+          #egeaBar button{background:#0b2a4a;color:#7fd4ff;border:1px solid #1e90ff;border-radius:10px;padding:8px 12px;font-size:15px}
+          body.egeaEdit .egeaDrag{outline:2px dashed #1e90ff;touch-action:none}
+          #egeaPanel{position:fixed;inset:0;background:rgba(2,10,25,.97);z-index:99998;display:none;color:#fff;overflow:auto;padding:14px}
+          #egeaPanel video{width:100%;background:#000;border-radius:12px}
+          .egeaCh{display:flex;align-items:center;gap:10px;background:#0b2a4a;margin:8px 0;padding:14px;border-radius:12px;font-size:19px}
+          .egeaCh b{flex:1}.egeaStar{font-size:26px;color:#888}.egeaStar.on{color:#ffd700}
+          </style>
+          <div id="egeaBar"><button id="egeaEditBtn">✎ Düzenle</button><button id="egeaReset">Düzeni sıfırla</button><button id="egeaChBtn">📺 Kanallar</button></div>
+          <div id="egeaPanel">
+          <button onclick="document.getElementById('egeaPanel').style.display='none'" style="float:right;font-size:22px">✕</button>
+          <h2>⭐ Favoriler</h2><div id="egeaFav"></div>
+          <video id="egeaVid" controls playsinline></video>
+          <div><button onclick="egeaSize('100%')">Tam ekran</button><button onclick="egeaSize('60%')">Orta</button><button onclick="egeaSize('35%')">Küçük</button>
+          <button onclick="egeaAdd()">+ Kanal ekle</button></div>
+          <h2>TV</h2><div id="egeaTv"></div><h2>Radyo</h2><div id="egeaRad"></div></div>
+          <script>
+          const TV=[["Show TV","https://ciner.daioncdn.net/showtv/showtv.m3u8"],["atv","https://atv.daioncdn.net/atv/atv.m3u8"],["Star","https://dogus.daioncdn.net/startv/startv.m3u8"],["NOW TV","https://nowtv.daioncdn.net/nowtv/nowtv.m3u8"],["Kanal 7","https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"],["Kral TV","https://dygedge2.radyotvonline.com/kraltv/playlist.m3u8"],["TRT 1","https://tv-trt1.medya.trt.com.tr/master.m3u8"]];
+          const RAD=[["Radyo 7","https://live.radyo7.com/radyo7"],["Kral Türk","https://dygedge2.radyotvonline.com/kralturk/playlist.m3u8"],["Kral Pop","https://dygedge2.radyotvonline.com/kralpop/playlist.m3u8"],["Super FM","https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM.mp3"],["Alem FM","https://playerservices.streamtheworld.com/api/livestream-redirect/ALEM_FM.mp3"],["Metro FM","https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3"],["TRT FM","https://trtcanlifm-lh.akamaihd.net/i/TRTFM_1@182845/master.m3u8"]];
+          let fav=JSON.parse(localStorage.egeaFav||'[]'), extra=JSON.parse(localStorage.egeaExtra||'[]');
+          function egeaSize(w){document.getElementById('egeaVid').style.width=w}
+          function egeaAdd(){let n=prompt('Kanal adı'),u=prompt('Yayın adresi (m3u8/mp3)');if(n&&u){extra.push([n,u]);localStorage.egeaExtra=JSON.stringify(extra);egeaRender()}}
+          function egeaPlay(u){localStorage.egeaLast=u;let v=document.getElementById('egeaVid');if(u.includes('.m3u8')&&window.Hls&&Hls.isSupported()){let h=new Hls();h.loadSource(u);h.attachMedia(v)}else v.src=u;v.play()}
+          function egeaRow(c){let d=document.createElement('div');d.className='egeaCh';let on=fav.some(f=>f[1]==c[1]);
+          d.innerHTML='<b>'+c[0]+'</b><span class="egeaStar '+(on?'on':'')+'">★</span>';
+          d.querySelector('b').onclick=()=>egeaPlay(c[1]);
+          d.querySelector('.egeaStar').onclick=e=>{e.stopPropagation();fav=on?fav.filter(f=>f[1]!=c[1]):[...fav,c];localStorage.egeaFav=JSON.stringify(fav);egeaRender()};
+          d.onpointerdown=e=>{let t=setTimeout(()=>{d.style.opacity=.5;let mv=ev=>{let el=document.elementFromPoint(ev.clientX,ev.clientY);let r=el&&el.closest('.egeaCh');if(r&&r!=d&&r.parentNode==d.parentNode)r.parentNode.insertBefore(d,r)};let up=()=>{d
