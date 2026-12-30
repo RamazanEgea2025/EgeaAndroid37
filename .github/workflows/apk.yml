@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v5
-        with: { gradle-version: '8.9' }
+        with: { gradle-version: '8.9', cache-disabled: true }
       - run: unzip -o EgeaAndroid.zip
       - run: |
           F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
@@ -45,4 +45,41 @@ jobs:
           let fav=JSON.parse(localStorage.egeaFav||'[]'), extra=JSON.parse(localStorage.egeaExtra||'[]');
           function egeaSize(w){document.getElementById('egeaVid').style.width=w}
           function egeaAdd(){let n=prompt('Kanal adı'),u=prompt('Yayın adresi (m3u8/mp3)');if(n&&u){extra.push([n,u]);localStorage.egeaExtra=JSON.stringify(extra);egeaRender()}}
-          function egeaPlay(u){localStorage.egeaLast=u;let v=document.getElementById('egeaVid');
+          function egeaPlay(u){localStorage.egeaLast=u;let v=document.getElementById('egeaVid');if(u.includes('.m3u8')&&window.Hls&&Hls.isSupported()){let h=new Hls();h.loadSource(u);h.attachMedia(v)}else v.src=u;v.play()}
+          function egeaRow(c){let d=document.createElement('div');d.className='egeaCh';let on=fav.some(f=>f[1]==c[1]);
+          d.innerHTML='<b>'+c[0]+'</b><span class="egeaStar '+(on?'on':'')+'">★</span>';
+          d.querySelector('b').onclick=()=>egeaPlay(c[1]);
+          d.querySelector('.egeaStar').onclick=e=>{e.stopPropagation();fav=on?fav.filter(f=>f[1]!=c[1]):[...fav,c];localStorage.egeaFav=JSON.stringify(fav);egeaRender()};
+          d.onpointerdown=e=>{let t=setTimeout(()=>{d.style.opacity=.5;let mv=ev=>{let el=document.elementFromPoint(ev.clientX,ev.clientY);let r=el&&el.closest('.egeaCh');if(r&&r!=d&&r.parentNode==d.parentNode)r.parentNode.insertBefore(d,r)};let up=()=>{d.style.opacity=1;removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)},450);d.onpointerup=()=>clearTimeout(t)};
+          return d}
+          function egeaRender(){let f=document.getElementById('egeaFav'),t=document.getElementById('egeaTv'),r=document.getElementById('egeaRad');f.innerHTML=t.innerHTML=r.innerHTML='';
+          fav.forEach(c=>f.appendChild(egeaRow(c)));[...TV,...extra].forEach(c=>t.appendChild(egeaRow(c)));RAD.forEach(c=>r.appendChild(egeaRow(c)))}
+          egeaRender();
+          document.getElementById('egeaChBtn').onclick=()=>{document.getElementById('egeaPanel').style.display='block';if(localStorage.egeaLast)egeaPlay(localStorage.egeaLast)};
+          let els=[...document.querySelectorAll('section,.card,.box,.widget,[class*=card],[class*=box],[class*=widget]')].filter(e=>!e.closest('#egeaPanel,#egeaBar'));
+          let saved=JSON.parse(localStorage.egeaLayout||'{}');
+          els.forEach((e,i)=>{e.classList.add('egeaDrag');e.dataset.egeaI=i;if(saved[i]){e.style.transform=saved[i].t||'';if(saved[i].w)e.style.width=saved[i].w;if(saved[i].h)e.style.height=saved[i].h}});
+          document.getElementById('egeaEditBtn').onclick=()=>document.body.classList.toggle('egeaEdit');
+          document.getElementById('egeaReset').onclick=()=>{localStorage.removeItem('egeaLayout');location.reload()};
+          els.forEach(e=>{e.addEventListener('pointerdown',ev=>{if(!document.body.classList.contains('egeaEdit'))return;ev.preventDefault();
+          let r=e.getBoundingClientRect(),resize=ev.clientX>r.right-35&&ev.clientY>r.bottom-35,sx=ev.clientX,sy=ev.clientY,ow=r.width,oh=r.height;
+          let m=e.style.transform.match(/translate\((-?[\d.]+)px,(-?[\d.]+)px\)/),ox=m?+m[1]:0,oy=m?+m[2]:0;
+          let mv=p=>{if(resize){e.style.width=(ow+p.clientX-sx)+'px';e.style.height=(oh+p.clientY-sy)+'px'}else e.style.transform='translate('+(ox+p.clientX-sx)+'px,'+(oy+p.clientY-sy)+'px)'};
+          let up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);saved[e.dataset.egeaI]={t:e.style.transform,w:e.style.width,h:e.style.height};localStorage.egeaLayout=JSON.stringify(saved)};
+          addEventListener('pointermove',mv);addEventListener('pointerup',up)})});
+          if(new Date().getHours()>=20||new Date().getHours()<7)document.body.style.filter='brightness(.75)';
+          </script>
+          '''
+          for p in htmls:
+              s=p.read_text(errors='ignore')
+              if 'egeaBar' not in s:
+                  p.write_text(s.replace('</body>', js+'</body>') if '</body>' in s else s+js)
+          PY
+          python3 patch.py
+      - run: gradle -p EgeaAndroid clean assembleDebug --no-build-cache
+      - run: find . -name "*.apk"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: EgeaAPK
+          path: '**/outputs/apk/debug/*.apk'
+          if-no-files-found: error
