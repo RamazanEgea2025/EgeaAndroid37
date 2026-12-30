@@ -4,41 +4,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-      - name: Build
-        run: |
-          unzip -o EgeaAndroid.zip
-          cd EgeaAndroid
-          F=$(find . -name MainActivity.kt | head -n 1)
-          sed -i '/^package /a import org.json.JSONObject' "$F"
-          sed -i 's/WebChromeClient.CustomViewCallback/CustomViewCallback/g' "$F"
-          sed -i 's/MediaMetadataCompat\.Builder/androidx.media3.common.MediaMetadata.Builder/g; s/\bMediaMetadata\.Builder/androidx.media3.common.MediaMetadata.Builder/g' "$F"
-          sed -i 's/applicationId = "com.egea2025"/applicationId = "com.egea2025.app"/' app/build.gradle.kts
-          sed -i 's/android:name="com.egea2025.MainActivity"/android:name="com.egea2025.app.MainActivity"/' app/src/main/AndroidManifest.xml
-          python3 - <<'PY'
-          import pathlib
-          p = pathlib.Path('app/src/main/AndroidManifest.xml')
-          s = p.read_text()
-          if 'activity-alias' not in s:
-              alias = '<activity-alias android:name="com.egea2025.app.MainActivityAlias" android:exported="true" android:targetActivity="com.egea2025.app.MainActivity"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity-alias>'
-              s = s.replace('</application>', alias + '</application>')
-          if 'com.google.android.gms.car.application' not in s:
-              meta = '<meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc"/>'
-              s = s.replace('</application>', meta + '</application>')
-          p.write_text(s)
-          d = pathlib.Path('app/src/main/res/xml')
-          d.mkdir(parents=True, exist_ok=True)
-          (d / 'automotive_app_desc.xml').write_text('<?xml version="1.0" encoding="utf-8"?><automotiveApp><uses name="media"/></automotiveApp>')
-          PY
-          gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: '8.9' }
+      - run: unzip EgeaAndroid.zip
+      - run: |
+          F=EgeaAndroid/app/src/main/java/com/egea/android/MainActivity.kt
+          sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
+          sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
+      - run: gradle -p EgeaAndroid assembleDebug
+      - uses: actions/upload-artifact@v6
         with:
           name: EgeaAPK
-          path: '**/outputs/apk/debug/*.apk'
+          path: EgeaAndroid/app/build/outputs/apk/debug/app-debug.apk
