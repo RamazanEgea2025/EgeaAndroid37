@@ -6,29 +6,35 @@
 body.kirmizi{background:radial-gradient(circle at 50% 20%,#7a0707,#1d0202 70%)}
 body.gri{background:linear-gradient(160deg,#5a5f66,#22252a 70%)}
 body.beyaz{background:#eee;color:#111}
-.ust{text-align:center;padding:10px}.egea{font-size:64px;font-weight:900;letter-spacing:14px;line-height:1;text-shadow:0 0 25px #35b6ff}
-.imza{font-family:"Brush Script MT",cursive;font-size:44px;color:#ffd54f;margin-top:-8px;transform:rotate(-3deg)}
-.plaka{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:4px 14px;border-radius:6px;border-left:28px solid #003399}
-.bilgi{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:18px;margin:8px}
-.ana{display:flex;gap:16px;padding:14px;flex-wrap:wrap}
-.kart{flex:1;min-width:290px;background:rgba(0,10,40,.55);border:1px solid #1e90ff;border-radius:20px;padding:16px;text-align:center}
-#hiz{font-size:120px;font-weight:900;line-height:1}
-#kadran{width:230px;height:230px;border:8px solid #35b6ff;border-radius:50%;margin:auto;position:relative;background:rgba(0,0,0,.4)}
-#ibre{position:absolute;left:50%;bottom:50%;width:6px;height:95px;background:red;transform-origin:bottom;transform:rotate(-120deg);border-radius:4px}
-.merkez{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;font-weight:bold}
-button{font-size:var(--tus,20px);padding:15px 18px;margin:5px;border:1px solid #35b6ff;border-radius:var(--sekil,16px);background:rgba(0,60,160,.85);color:#fff;cursor:pointer}
-.alt{display:flex;justify-content:center;flex-wrap:wrap;padding:10px;background:rgba(0,0,30,.7);position:sticky;bottom:0}
-video{width:100%;border-radius:14px;background:#000}.somine{font-size:130px;animation:a 1s infinite alternate}
+.ust{text-align:center;padding:6px}.egea{font-size:44px;font-weight:900;letter-spacing:12px;line-height:1;text-shadow:0 0 25px #35b6ff}
+.imza{font-family:"Brush Script MT",cursive;font-size:32px;color:#ffd54f;margin-top:-6px;transform:rotate(-3deg)}
+.plaka{display:inline-block;background:#fff;color:#000;font-weight:bold;padding:3px 12px;border-radius:6px;border-left:24px solid #003399}
+.bilgi{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:16px;margin:4px;align-items:center}
+.ana{display:flex;gap:12px;padding:10px;flex-wrap:wrap}
+.kart{flex:1;min-width:260px;background:rgba(0,10,40,.55);border:1px solid #1e90ff;border-radius:18px;padding:12px;text-align:center}
+#hiz{font-size:84px;font-weight:900;line-height:1}
+#kadran{width:190px;height:190px;border:7px solid #35b6ff;border-radius:50%;margin:auto;position:relative;background:rgba(0,0,0,.4)}
+#ibre{position:absolute;left:50%;bottom:50%;width:6px;height:78px;background:red;transform-origin:bottom;transform:rotate(-120deg);border-radius:4px}
+.merkez{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:30px;font-weight:bold}
+button{font-size:var(--tus,18px);padding:11px 14px;margin:4px;border:1px solid #35b6ff;border-radius:var(--sekil,14px);background:rgba(0,60,160,.85);color:#fff;cursor:pointer}
+.alt{display:flex;justify-content:center;flex-wrap:wrap;padding:8px;background:rgba(0,0,30,.7)}
+video{width:100%;max-height:52vh;border-radius:14px;background:#000}
+#anaGorsel{width:100%;max-height:52vh}
+.somine{font-size:110px;animation:a 1s infinite alternate}
 @keyframes a{from{transform:scale(1)}to{transform:scale(1.08)}}
-.yol{height:54px;background:#222;border-top:4px dashed #fff;position:relative;overflow:hidden}
-#araba{position:absolute;left:0;bottom:2px;font-size:42px;transition:left .5s}
+.yol{height:40px;background:#222;border-top:4px dashed #fff;position:relative;overflow:hidden}
+#araba{position:absolute;left:0;bottom:0;font-size:32px;transition:left .5s}
 #kilit,#buyukSaat{display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:9999;align-items:center;justify-content:center;font-size:30px;text-align:center;padding:20px}
 #buyukSaat{font-size:90px;font-weight:900;flex-direction:column}
 body.duzenle .tasinabilir{outline:3px dashed #ffd54f;resize:both;overflow:auto;touch-action:none;cursor:move}
 .yildiz{color:#888;font-size:24px;cursor:pointer}.yildiz.on{color:#ffd700}
-@media(max-width:700px){.egea{font-size:46px}.alt button{flex:1 1 30%}.ana{flex-direction:column}}
+h2{margin:4px}
+@media(max-width:700px){.egea{font-size:38px}.alt button{flex:1 1 30%}.ana{flex-direction:column}}
+@media(max-height:520px){.egea{font-size:26px;letter-spacing:8px}.imza{font-size:20px;margin-top:-2px}
+#hiz{font-size:52px}.kart{padding:8px}button{padding:7px 10px;font-size:16px}
+.ust{padding:2px}.ana{padding:6px;gap:8px}video,#anaGorsel{max-height:44vh}.yol{display:none}}
 body.dikey .ana{flex-direction:column}body.dikey .alt button{flex:1 1 30%}body.yatay .ana{flex-direction:row}
-select,input{font-size:18px;padding:8px;border-radius:8px;margin:4px}
+select,input{font-size:17px;padding:7px;border-radius:8px;margin:4px}
 </style></head><body>
 <div id="kilit">Hareket halinde video kilitli<br>Park edince açılacak</div>
 <div id="buyukSaat" onclick="this.style.display='none'"><div id="bsSaat"></div><div id="bsTarih" style="font-size:28px"></div><small style="font-size:18px">Kapatmak için dokun</small></div>
@@ -41,9 +47,9 @@ select,input{font-size:18px;padding:8px;border-radius:8px;margin:4px}
 <div id="dijital"><div id="hiz">0</div><div>km/s</div></div>
 <div id="kadran" style="display:none"><div id="ibre"></div><div class="merkez"><span id="hiz2">0</span><br><small>km/s</small></div></div>
 <p>Mesafe: <b id="mesafe">0.0 km</b> | Süre: <b id="sure">00:00</b> | Ortalama: <b id="ort">0</b></p>
-<p>En yüksek: <b id="enYuksek">0</b> km/s | Pusula: <b id="pusula">-</b> | Rakım: <b id="rakim">-</b></p>
-<p>Hız sınırı <input id="sinir" type="number" value="90" style="width:75px"></p>
-<button onclick="basla()">▶ Başlat</button><button onclick="yolSifirla()">↺ Yolculuğu Sıfırla</button>
+<p>En yüksek: <b id="enYuksek">120</b> km/s | Pusula: <b id="pusula">-</b> | Rakım: <b id="rakim">-</b></p>
+<p>Hız sınırı <input id="sinir" type="number" value="90" style="width:70px"></p>
+<button onclick="basla()">▶ Başlat</button><button onclick="yolSifirla()">↺ Sıfırla</button>
 <button onclick="park()">📍 Parkı Kaydet</button><button onclick="parkaGit()">🚗 Arabamı Bul</button>
 </div>
 <div class="kart tasinabilir" id="icerikKart" style="flex:2"><h2 id="baslik">Ana Ekran</h2>
@@ -57,13 +63,13 @@ select,input{font-size:18px;padding:8px;border-radius:8px;margin:4px}
 <button onclick="videoBoyut()">⛶ Boyut</button>
 <button onclick="sesDegis(-.1)">🔉</button><button onclick="sesDegis(.1)">🔊</button>
 <button onclick="sessiz()">🔇</button></div>
-<div id="icerik">Hoş geldin</div></div></div>
+<div id="icerik"></div></div></div>
 <div class="yol"><div id="araba">🚗</div></div>
 <div class="alt tasinabilir" id="menu"></div>
 <script>
 const tvler=[["TRT 1","https://tv-trt1.medya.trt.com.tr/master.m3u8"],["TRT Haber","https://tv-trthaber.medya.trt.com.tr/master.m3u8"],["TRT Spor","https://tv-trtspor1.medya.trt.com.tr/master.m3u8"],["TRT Belgesel","https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8"],["TRT Çocuk","https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"],["Show TV","https://ciner.daioncdn.net/showtv/showtv.m3u8"],["atv","https://atv.daioncdn.net/atv/atv.m3u8"],["Star TV","https://dogus.daioncdn.net/startv/startv.m3u8"],["NOW TV","https://nowtv.daioncdn.net/nowtv/nowtv.m3u8"],["Kanal 7","https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"],["Kral TV","https://dygedge2.radyotvonline.com/kraltv/playlist.m3u8"]];
 const radyolar=[["Power Türk","https://live.powerapp.com.tr/powerturk/mpeg/icecast.audio"],["Power FM","https://powerfm.listenpowerapp.com/powerfm/mpeg/icecast.audio"],["Süper FM","https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM.mp3"],["Metro FM","https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM.mp3"],["Joy Türk","https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK128AAC.aac"],["Radyo 7","https://live.radyo7.com/radyo7"],["Kral Türk","https://dygedge2.radyotvonline.com/kralturk/playlist.m3u8"],["Kral Pop","https://dygedge2.radyotvonline.com/kralpop/playlist.m3u8"],["Alem FM","https://playerservices.streamtheworld.com/api/livestream-redirect/ALEM_FM.mp3"],["TRT FM","https://trtcanlifm-lh.akamaihd.net/i/TRTFM_1@182845/master.m3u8"]];
-let uygulamalar=[["🏠 Ana Ekran","ana()"],["⭐ Favoriler","favoriler()"],["▶ YouTube","ac('https://www.youtube.com')"],["🎵 Müzik","ac('https://music.youtube.com')"],["🎧 Telefon Müziği","document.getElementById('dosya').click()"],["📻 Radyo","liste(radyolar,'radyo','Radyo')"],["📺 TV","liste(tvler,'tv','TV')"],["🔥 Şömine","somine()"],["🕐 Büyük Saat","saatEkrani()"],["🧭 Eve Git","eve()"],["🎤 Sesli Komut","sesli()"],["⚙️ Ayarlar","ayarlar()"]];
+let uygulamalar=[["🏠 Ana Ekran","ana()"],["⭐ Favoriler","favoriler()"],["▶ YouTube","ac('https://www.youtube.com')"],["🎵 Müzik","ac('https://music.youtube.com')"],["📻 Radyo","liste(radyolar,'radyo','Radyo')"],["📺 TV","liste(tvler,'tv','TV')"],["🧭 Eve Git","eve()"],["🎤 Sesli Komut","sesli()"],["⚙️ Ayarlar","ayarlar()"]];
 let hls,listeAktif=[],tipAktif="",kanalNo=0,baslangic,mesafe=0,onceki,uyardi=false,hizDeger=0,parkSayac=0,basladi=false,boyut=0,enYuksekDeger=0,uykuZaman,kilitli=false;
 let fav=JSON.parse(localStorage.egeaFav||'[]');
 let extra=JSON.parse(localStorage.egeaExtra||'[]');
@@ -71,12 +77,37 @@ let ayar=JSON.parse(localStorage.egeaAyar||'{}');
 function ayarKaydet(){localStorage.egeaAyar=JSON.stringify(ayar)}
 function menuCiz(){let gizli=ayar.gizli||[];
 menu.innerHTML=uygulamalar.filter(u=>!gizli.includes(u[0])).map(u=>`<button onclick="${u[1]}">${u[0]}</button>`).join("")}
+function anaIcerik(){let p=ayar.plaka||"37 AEF 176";return `
+<svg id="anaGorsel" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#9aa1a9"/><stop offset=".55" stop-color="#5d646c"/><stop offset="1" stop-color="#33383f"/>
+</linearGradient><linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#17324d"/></linearGradient></defs>
+<rect x="0" y="300" width="640" height="60" fill="#1b1e22"/>
+<rect x="0" y="326" width="640" height="5" fill="#ffd54f"/>
+<path d="M70 300 L86 205 Q92 172 140 162 L185 105 Q198 84 240 82 L405 82 Q448 84 462 105 L505 162 Q552 172 558 205 L572 300 Z" fill="url(#g)" stroke="#222" stroke-width="3"/>
+<path d="M198 158 L232 104 Q240 94 262 93 L386 93 Q408 94 416 104 L450 158 Z" fill="url(#c)"/>
+<rect x="318" y="93" width="10" height="65" fill="#454b52"/>
+<path d="M92 196 Q150 178 205 190 L198 218 Q140 226 96 218 Z" fill="#eaf6ff" stroke="#222"/>
+<path d="M548 196 Q490 178 435 190 L442 218 Q500 226 544 218 Z" fill="#eaf6ff" stroke="#222"/>
+<rect x="225" y="196" width="190" height="34" rx="10" fill="#20242a"/>
+<rect x="238" y="205" width="164" height="5" fill="#c7ccd2"/><rect x="238" y="216" width="164" height="5" fill="#c7ccd2"/>
+<circle cx="320" cy="213" r="13" fill="#8c1d2f" stroke="#ddd" stroke-width="2"/>
+<rect x="205" y="248" width="230" height="52" rx="7" fill="#fff" stroke="#111" stroke-width="3"/>
+<rect x="205" y="248" width="34" height="52" fill="#003399"/>
+<text x="222" y="272" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle">TR</text>
+<text x="338" y="286" font-size="38" fill="#000" font-weight="bold" text-anchor="middle" font-family="Arial">${p}</text>
+<rect x="92" y="262" width="72" height="18" rx="8" fill="#2b3036"/>
+<rect x="476" y="262" width="72" height="18" rx="8" fill="#2b3036"/>
+<ellipse cx="128" cy="302" rx="42" ry="16" fill="#111"/><ellipse cx="512" cy="302" rx="42" ry="16" fill="#111"/>
+<text x="320" y="42" font-size="34" fill="#fff" font-weight="bold" text-anchor="middle" letter-spacing="10" font-family="Arial">EGEA</text>
+</svg><p>Hoş geldin ${ayar.isim||"Ramazan"}</p>`}
 function ayarUygula(){imza.textContent=ayar.isim||"Ramazan";plaka.textContent=ayar.plaka||"37 AEF 176";
 document.body.className=ayar.tema||"";
 let saatNow=new Date().getHours();
 document.body.style.filter=(ayar.gece!==false&&(saatNow>=20||saatNow<7))?'brightness(.85)':'';
-icerik.textContent="Hoş geldin "+(ayar.isim||"Ramazan");menuCiz()}
-ayarUygula();
+menuCiz()}
+ayarUygula();icerik.innerHTML=anaIcerik();
 setInterval(()=>{let n=new Date();saat.textContent=n.toLocaleString("tr-TR");
 bsSaat.textContent=n.toLocaleTimeString("tr-TR",{hour:'2-digit',minute:'2-digit'});
 bsTarih.textContent=n.toLocaleDateString("tr-TR",{weekday:'long',day:'numeric',month:'long'});
@@ -86,8 +117,8 @@ navigator.geolocation.getCurrentPosition(async p=>{gps.textContent="GPS aktif ±
 let d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`)).json();
 hava.textContent="🌡️ "+Math.round(d.current.temperature_2m)+"°C"},()=>gps.textContent="GPS kapalı");
 function kilitKontrol(){let videoVar=tv.style.display=="block"||icerik.innerHTML.includes("somine");
-if(hizDeger>5&&videoVar){if(!kilitli){kilitli=true;tv.pause()}kilit.style.display="flex";parkSayac=0}
-else if(hizDeger<=100&&kilitli){parkSayac++;
+if(hizDeger>120&&videoVar){if(!kilitli){kilitli=true;tv.pause()}kilit.style.display="flex";parkSayac=0}
+else if(hizDeger<=120&&kilitli){parkSayac++;
 if(parkSayac>=3){kilitli=false;kilit.style.display="none";
 if(tv.style.display=="block"){tv.play().catch(()=>{});oynatBtn.textContent="⏸ Durdur"}}}}
 function yonAd(d){if(d==null||isNaN(d))return"-";return["Kuzey","Kuzeydoğu","Doğu","Güneydoğu","Güney","Güneybatı","Batı","Kuzeybatı"][Math.round(d/45)%8]}
@@ -113,11 +144,11 @@ else if(ayar.acilis=="tv")liste(tvler,'tv','TV');
 else if(ayar.acilis=="fav")favoriler();
 if(ayar.sonRadyo&&localStorage.egeaLastRadyo){let i=radyolar.findIndex(r=>r[1]==localStorage.egeaLastRadyo);
 if(i>=0){liste(radyolar,'radyo','Radyo');cal(i)}}});
-function ac(u){if(hizDeger>100){alert("Hareket halinde video kilitli");return}window.open(u)}
+function ac(u){if(hizDeger>120){alert("Hareket halinde video kilitli");return}window.open(u)}
 function eve(){let h=ayar.ev||"ev";location.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(h)}
 function park(){navigator.geolocation.getCurrentPosition(p=>{localStorage.park=p.coords.latitude+","+p.coords.longitude;alert("Park kaydedildi")})}
 function parkaGit(){localStorage.park?location.href="https://www.google.com/maps/dir/?api=1&destination="+localStorage.park:alert("Önce parkı kaydet")}
-function ana(){baslik.textContent="Ana Ekran";icerik.innerHTML="Hoş geldin "+(ayar.isim||"Ramazan");tv.style.display="none";kontrol.style.display="none";tv.pause();radyo.pause()}
+function ana(){baslik.textContent="Ana Ekran";icerik.innerHTML=anaIcerik();tv.style.display="none";kontrol.style.display="none";tv.pause();radyo.pause()}
 function somine(){if(hizDeger>5){alert("Hareket halinde video kilitli");return}baslik.textContent="Şömine";tv.style.display="none";kontrol.style.display="none";icerik.innerHTML='<div class="somine" onclick="ana()">🔥</div>'}
 function saatEkrani(){buyukSaat.style.display="flex"}
 function dosyaCal(inp){if(!inp.files.length)return;tipAktif="radyo";listeAktif=[...inp.files].map(f=>[f.name,URL.createObjectURL(f)]);
@@ -146,7 +177,7 @@ function cal(i){kanalNo=i;let url=listeAktif[i][1];baslik.textContent=listeAktif
 kontrol.style.display="block";oynatBtn.textContent="⏸ Durdur";
 if(tipAktif=="radyo"){tv.style.display="none";tv.pause();radyo.src=url;radyo.play();
 if(url.startsWith("http"))localStorage.egeaLastRadyo=url;return}
-if(hizDeger>100){alert("Hareket halinde video kilitli");return}
+if(hizDeger>120){alert("Hareket halinde video kilitli");return}
 radyo.pause();tv.style.display="block";if(hls)hls.destroy();
 if(url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(tv);
 hls.on(Hls.Events.MANIFEST_PARSED,()=>tv.play().catch(()=>{}))}else{tv.src=url;tv.play().catch(()=>{})}}
@@ -181,6 +212,9 @@ addEventListener("pointermove",move);addEventListener("pointerup",up)})});
 function gizleDegis(ad,cb){ayar.gizli=ayar.gizli||[];
 ayar.gizli=cb.checked?ayar.gizli.filter(x=>x!=ad):[...ayar.gizli,ad];ayarKaydet();menuCiz()}
 function ayarlar(){baslik.textContent="Ayarlar";icerik.innerHTML=`
+<p><button onclick="saatEkrani()">🕐 Büyük Saat</button>
+<button onclick="somine()">🔥 Şömine</button>
+<button onclick="document.getElementById('dosya').click()">🎧 Telefon Müziği</button></p>
 <p>İsim <input value="${ayar.isim||'Ramazan'}" onchange="ayar.isim=this.value;ayarKaydet();ayarUygula()">
 Plaka <input value="${ayar.plaka||'37 AEF 176'}" onchange="ayar.plaka=this.value;ayarKaydet();ayarUygula()"></p>
 <p>Ev adresi <input style="width:90%" placeholder="Örnek: Kastamonu Merkez ..." value="${ayar.ev||''}" onchange="ayar.ev=this.value;ayarKaydet()"></p>
@@ -204,10 +238,10 @@ Plaka <input value="${ayar.plaka||'37 AEF 176'}" onchange="ayar.plaka=this.value
 <option value="">Otomatik</option><option value="yatay">Yatay</option><option value="dikey">Dikey</option></select></p>
 <p>Hız göstergesi <select onchange="hizSec(this.value)"><option value="dijital">Dijital</option>
 <option value="kadran">Kadran</option><option value="ikisi">İkisi</option><option value="kapali">Kapalı</option></select></p>
-<p>Tuş boyutu <input type="range" min="14" max="34" value="20" oninput="document.documentElement.style.setProperty('--tus',this.value+'px')"></p>
+<p>Tuş boyutu <input type="range" min="14" max="34" value="18" oninput="document.documentElement.style.setProperty('--tus',this.value+'px')"></p>
 <p>Görüntü boyutu <input type="range" min="70" max="130" value="100" oninput="document.body.style.zoom=this.value+'%'"></p>
 <p>Tuş dizaynı <select onchange="document.documentElement.style.setProperty('--sekil',this.value)">
-<option value="16px">Yuvarlak</option><option value="4px">Köşeli</option><option value="40px">Hap</option></select></p>
+<option value="14px">Yuvarlak</option><option value="4px">Köşeli</option><option value="40px">Hap</option></select></p>
 <p>Tema <button onclick="ayar.tema='';ayarKaydet();ayarUygula()">Mavi</button>
 <button onclick="ayar.tema='kirmizi';ayarKaydet();ayarUygula()">Kırmızı</button>
 <button onclick="ayar.tema='gri';ayarKaydet();ayarUygula()">Kurşun Gri</button>
