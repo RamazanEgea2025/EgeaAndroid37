@@ -85,8 +85,8 @@ navigator.geolocation.getCurrentPosition(async p=>{gps.textContent="GPS aktif ±
 let d=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m`)).json();
 hava.textContent="🌡️ "+Math.round(d.current.temperature_2m)+"°C"},()=>gps.textContent="GPS kapalı");
 function kilitKontrol(){let videoVar=tv.style.display=="block"||icerik.innerHTML.includes("somine");
-if(hizDeger>120&&videoVar){tv.pause();kilit.style.display="flex";parkSayac=0}
-else if(hizDeger<=120){parkSayac++;if(parkSayac>=3)kilit.style.display="none"}}
+if(hizDeger>5&&videoVar){tv.pause();kilit.style.display="flex";parkSayac=0}
+else if(hizDeger<=110){parkSayac++;if(parkSayac>=3)kilit.style.display="none"}}
 function yonAd(d){if(d==null||isNaN(d))return"-";return["Kuzey","Kuzeydoğu","Doğu","Güneydoğu","Güney","Güneybatı","Batı","Kuzeybatı"][Math.round(d/45)%8]}
 function basla(){if(basladi)return;basladi=true;baslangic=Date.now();navigator.geolocation.watchPosition(p=>{
 hizDeger=Math.round((p.coords.speed||0)*3.6);hiz.textContent=hizDeger;hiz2.textContent=hizDeger;kilitKontrol();
@@ -109,12 +109,12 @@ else if(ayar.acilis=="tv")liste(tvler,'tv','TV');
 else if(ayar.acilis=="fav")favoriler();
 if(ayar.sonRadyo&&localStorage.egeaLastRadyo){let i=radyolar.findIndex(r=>r[1]==localStorage.egeaLastRadyo);
 if(i>=0){liste(radyolar,'radyo','Radyo');cal(i)}}});
-function ac(u){if(hizDeger>120){alert("Hareket halinde video açik");return}window.open(u)}
+function ac(u){if(hizDeger>120){alert("Hareket halinde video kapalı değil");return}window.open(u)}
 function eve(){let h=ayar.ev||"ev";location.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(h)}
 function park(){navigator.geolocation.getCurrentPosition(p=>{localStorage.park=p.coords.latitude+","+p.coords.longitude;alert("Park kaydedildi")})}
 function parkaGit(){localStorage.park?location.href="https://www.google.com/maps/dir/?api=1&destination="+localStorage.park:alert("Önce parkı kaydet")}
 function ana(){baslik.textContent="Ana Ekran";icerik.innerHTML="Hoş geldin "+(ayar.isim||"Ramazan");tv.style.display="none";kontrol.style.display="none";tv.pause();radyo.pause()}
-function somine(){if(hizDeger>120){alert("Hareket halinde video açık");return}baslik.textContent="Şömine";tv.style.display="none";kontrol.style.display="none";icerik.innerHTML='<div class="somine" onclick="ana()">🔥</div>'}
+function somine(){if(hizDeger>110){alert("Hareket halinde video kilitli değil");return}baslik.textContent="Şömine";tv.style.display="none";kontrol.style.display="none";icerik.innerHTML='<div class="somine" onclick="ana()">🔥</div>'}
 function saatEkrani(){buyukSaat.style.display="flex"}
 function dosyaCal(inp){if(!inp.files.length)return;tipAktif="radyo";listeAktif=[...inp.files].map(f=>[f.name,URL.createObjectURL(f)]);
 baslik.textContent="Telefon Müziği";kontrol.style.display="block";cal(0);
@@ -142,11 +142,11 @@ function cal(i){kanalNo=i;let url=listeAktif[i][1];baslik.textContent=listeAktif
 kontrol.style.display="block";oynatBtn.textContent="⏸ Durdur";
 if(tipAktif=="radyo"){tv.style.display="none";tv.pause();radyo.src=url;radyo.play();
 if(url.startsWith("http"))localStorage.egeaLastRadyo=url;return}
-if(hizDeger>120){alert("Hareket halinde video açık");return}
+if(hizDeger>120){alert("Hareket halinde video kilitli değil");return}
 radyo.pause();tv.style.display="block";if(hls)hls.destroy();
 if(url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(url);hls.attachMedia(tv)}else tv.src=url;tv.play()}
 function oynatDurdur(){let m=tipAktif=="radyo"?radyo:tv;
-if(m.paused){if(tipAktif!="radyo"&&hizDeger>120){alert("Hareket halinde video açik");return}m.play();oynatBtn.textContent="⏸ Durdur"}
+if(m.paused){if(tipAktif!="radyo"&&hizDeger>120){alert("Hareket halinde video kilitli değil");return}m.play();oynatBtn.textContent="⏸ Durdur"}
 else{m.pause();oynatBtn.textContent="▶ Aç"}}
 function kanal(d){if(listeAktif.length)cal((kanalNo+d+listeAktif.length)%listeAktif.length)}
 function videoBoyut(){boyut=(boyut+1)%3;tv.style.width=["100%","60%","35%"][boyut]}
@@ -157,7 +157,7 @@ uykuZaman=setTimeout(()=>{tv.pause();radyo.pause();alert("Uyku zamanlayıcısı:
 alert(dk+" dakika sonra yayın duracak")}
 function yakit(){let l=+document.getElementById("yakitLitre").value,km=+document.getElementById("yakitKm").value;
 document.getElementById("yakitSonuc").textContent=(l&&km)?"100 km'de "+(l/km*100).toFixed(1)+" litre":"Litre ve km gir"}
-function duzenle(){if(hizDeger>120){alert("Düzenleme park ve hareket halinde");return}
+function duzenle(){if(hizDeger>120){alert("Düzenleme sadece park halinde değil");return}
 document.body.classList.toggle("duzenle");
 alert(document.body.classList.contains("duzenle")?"Düzenle açık: kartları sürükle, köşeden büyüt/küçült":"Düzen kaydedildi");duzenKaydet()}
 function duzenKaydet(){let d={};document.querySelectorAll(".tasinabilir").forEach(e=>{d[e.id]={t:e.style.transform,w:e.style.width,h:e.style.height}});
