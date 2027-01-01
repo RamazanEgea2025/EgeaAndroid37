@@ -15,8 +15,10 @@ jobs:
           sed -i '/^import org.json.JSONObject/a import androidx.media3.common.AudioAttributes\nimport androidx.media3.common.MediaMetadata' $F
           sed -i 's/cb: CustomViewCallback/cb: WebChromeClient.CustomViewCallback/' $F
           cp index.html EgeaAndroid/app/src/main/assets/index.html || true
+          cp IMG-20270101-WA5967.jpg EgeaAndroid/app/src/main/assets/IMG-20270101-WA5967.jpg || truecp index.html EgeaAndroid/app/src/main/assets/index.html || true
       - run: gradle -p EgeaAndroid assembleDebug
       - uses: actions/upload-artifact@v6
+        
         with:
           name: EgeaAPK
           path: '**/outputs/apk/debug/*.apk'
